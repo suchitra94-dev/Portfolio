@@ -2,7 +2,7 @@
 
 Personal portfolio of Suchitra Pattanayak, Senior React Developer.
 
-Live site: https://portfolio-zeta-six-91rw7gf74f.vercel.app
+Live site: https://suchitra-pattanayak.vercel.app
 
 ## What it shows
 
