@@ -85,7 +85,8 @@ export const projects: Project[] = [
     summary:
       "Browse popular movies, filter by genre and keep a watchlist, rebuilt with typed data fetching and tests.",
     stack: ["React", "TypeScript", "React Query"],
-    status: "planned",
+    status: "live",
+    url: "https://github.com/suchitra94-dev/movie-watchlist",
   },
   {
     name: "Accessible UI kit",
