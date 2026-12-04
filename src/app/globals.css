@@ -1,26 +1,102 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #100e24;
+  --color-surface: #1a1738;
+  --color-line: #2e2a5c;
+  --color-text: #edebff;
+  --color-muted: #a9a6cf;
+  --color-violet: #8f7bff;
+  --color-pink: #ff7ac6;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+a,
+button,
+summary {
+  border-radius: 0.375rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-violet);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--color-violet);
+  color: var(--color-ink);
+}
+
+/* The hero name: a dim base layer, and a bright layer revealed under the pointer. */
+.name-base {
+  color: #5e57b0;
+}
+
+.name-lit {
+  background: linear-gradient(100deg, #ffffff 0%, #d6ceff 40%, var(--color-pink) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(143, 123, 255, 0.55));
+  -webkit-mask-image: radial-gradient(
+    300px circle at var(--mx, 30%) var(--my, 40%),
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    300px circle at var(--mx, 30%) var(--my, 40%),
+    #000 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    transparent 72%
+  );
+}
+
+.hero-glow {
+  background: radial-gradient(
+    640px circle at var(--sx, 30%) var(--sy, 40%),
+    rgba(143, 123, 255, 0.2),
+    transparent 65%
+  );
+}
+
+.photo-glow {
+  box-shadow:
+    0 0 0 1px rgba(143, 123, 255, 0.45),
+    0 0 60px rgba(143, 123, 255, 0.35),
+    0 0 140px rgba(255, 122, 198, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

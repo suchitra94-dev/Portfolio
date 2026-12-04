@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Personal portfolio of Suchitra Pattanayak, Senior React Developer.
 
-First, run the development server:
+Live site: _add the Vercel link here after deploying_
+
+## What it shows
+
+- A hero where the name lights up under the cursor (and drifts on its own on touch screens).
+- A reading-progress line and a career timeline that draws itself as you scroll.
+- Motion that stops when the visitor has "reduce motion" turned on.
+- Keyboard navigation, a skip link, visible focus rings and semantic landmarks.
+
+## Stack
+
+Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion. Fonts (Bricolage Grotesque, Hanken Grotesk) are self-hosted through Fontsource, so no request goes to a font CDN.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All text lives in `src/data/site.ts`: tagline, skills, projects, career. To mark a project as finished, set its `status` to `"live"` and add its `url`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/app/            page, layout, global styles and design tokens
+src/components/     Header, Hero, Timeline
+src/data/site.ts    all site content
+public/             portrait image
+```
