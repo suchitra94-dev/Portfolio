@@ -70,7 +70,8 @@ export const projects: Project[] = [
     summary:
       "This site. A fast, keyboard-friendly page with motion that respects reduced-motion settings.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    status: "building",
+    status: "live",
+    url: "https://github.com/suchitra94-dev/Portfolio",
   },
   {
     name: "Task board",
